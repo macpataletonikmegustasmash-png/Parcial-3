@@ -11,11 +11,11 @@ function filtrarPor(tabla, campo, valor) {
 
 // ===== ROLES =====
 const roles = [
-    { id: 1, nombreRol: 'Administrador', descripcionRol: 'Administra usuarios, catálogos y la operación de la plataforma.', estadoRol: 'Activo' },
-    { id: 2, nombreRol: 'Tecnico', descripcionRol: 'Registra diagnósticos y reparaciones de los equipos.', estadoRol: 'Activo' },
-    { id: 3, nombreRol: 'Donador', descripcionRol: 'Registra los equipos que entrega en donación.', estadoRol: 'Activo' },
-    { id: 4, nombreRol: 'Beneficiario', descripcionRol: 'Solicita equipos y da seguimiento a su entrega.', estadoRol: 'Activo' },
-    { id: 5, nombreRol: 'Voluntario', descripcionRol: 'Apoya en la recolección y entrega de equipos.', estadoRol: 'Activo' },
+    { id: 1, nombreRol: 'administrador', descripcionRol: 'Administra usuarios, catálogos y la operación de la plataforma.', estadoRol: 'activo' },
+    { id: 2, nombreRol: 'tecnico', descripcionRol: 'Registra diagnósticos y reparaciones de los equipos.', estadoRol: 'activo' },
+    { id: 3, nombreRol: 'donador', descripcionRol: 'Registra los equipos que entrega en donación.', estadoRol: 'activo' },
+    { id: 4, nombreRol: 'beneficiario', descripcionRol: 'Solicita equipos y da seguimiento a su entrega.', estadoRol: 'activo' },
+    { id: 5, nombreRol: 'voluntario', descripcionRol: 'Apoya en la recolección y entrega de equipos.', estadoRol: 'activo' },
 ]
 
 export async function obtenerRoles() {
@@ -28,11 +28,11 @@ export async function obtenerRol(id) {
 
 // ===== USUARIOS =====
 const usuarios = [
-    { id: 1, ID_rol: 1, nombreUsuario: 'Carlos', apUsuario: 'Méndez', amUsuario: 'Ruiz', correoUsuario: 'admin@reparatec.mx', contrasenaUsuario: '$2b$10$Xk9pQ2', telefonoUsuario: '2221002000', fechaRegistroUsuario: '2026-09-01', estadoUsuario: 'Activo' },
-    { id: 2, ID_rol: 2, nombreUsuario: 'Laura', apUsuario: 'Pérez', amUsuario: 'Hernández', correoUsuario: 'laura.perez@reparatec.mx', contrasenaUsuario: '$2b$10$Lp4rT8', telefonoUsuario: '2221234567', fechaRegistroUsuario: '2026-09-05', estadoUsuario: 'Activo' },
-    { id: 3, ID_rol: 3, nombreUsuario: 'TechSolutions', apUsuario: '-', amUsuario: '-', correoUsuario: 'contacto@techsolutions.mx', contrasenaUsuario: '$2b$10$Ts7mW1', telefonoUsuario: '2223456789', fechaRegistroUsuario: '2026-09-10', estadoUsuario: 'Activo' },
-    { id: 4, ID_rol: 4, nombreUsuario: 'Ana', apUsuario: 'López', amUsuario: 'Martínez', correoUsuario: 'ana.lopez@correo.mx', contrasenaUsuario: '$2b$10$Al3nZ6', telefonoUsuario: '2225678901', fechaRegistroUsuario: '2026-10-08', estadoUsuario: 'Activo' },
-    { id: 5, ID_rol: 5, nombreUsuario: 'Raul', apUsuario: 'Paredez', amUsuario: 'Perez', correoUsuario: 'rulo@umad.mx', contrasenaUsuario: '$2b$432u1fyY', telefonoUsuario: '2228456689', fechaRegistroUsuario: '2026-10-22', estadoUsuario: 'Baja' },
+    { id: 1, ID_rol: 1, nombreUsuario: 'Carlos', apUsuario: 'Méndez', amUsuario: 'Ruiz', correoUsuario: 'admin@reparatec.mx', contrasenaUsuario: '$2b$10$Xk9pQ2', telefonoUsuario: '2221002000', fechaRegistroUsuario: '2026-09-01', estadoUsuario: 'activo' },
+    { id: 2, ID_rol: 2, nombreUsuario: 'Laura', apUsuario: 'Pérez', amUsuario: 'Hernández', correoUsuario: 'laura.perez@reparatec.mx', contrasenaUsuario: '$2b$10$Lp4rT8', telefonoUsuario: '2221234567', fechaRegistroUsuario: '2026-09-05', estadoUsuario: 'activo' },
+    { id: 3, ID_rol: 3, nombreUsuario: 'TechSolutions', apUsuario: '-', amUsuario: '-', correoUsuario: 'contacto@techsolutions.mx', contrasenaUsuario: '$2b$10$Ts7mW1', telefonoUsuario: '2223456789', fechaRegistroUsuario: '2026-09-10', estadoUsuario: 'activo' },
+    { id: 4, ID_rol: 4, nombreUsuario: 'Ana', apUsuario: 'López', amUsuario: 'Martínez', correoUsuario: 'ana.lopez@correo.mx', contrasenaUsuario: '$2b$10$Al3nZ6', telefonoUsuario: '2225678901', fechaRegistroUsuario: '2026-10-08', estadoUsuario: 'activo' },
+    { id: 5, ID_rol: 5, nombreUsuario: 'Raul', apUsuario: 'Paredez', amUsuario: 'Perez', correoUsuario: 'rulo@umad.mx', contrasenaUsuario: '$2b$432u1fyY', telefonoUsuario: '2228456689', fechaRegistroUsuario: '2026-10-22', estadoUsuario: 'baja' },
 ]
 
 export async function obtenerUsuarios() {
@@ -227,11 +227,12 @@ export async function obtenerAsignacion(id) {
 
 // ===== EVALUACIONES =====
 // Solo evalúa quien ya recibió su equipo (la Biblioteca aún no). Calificación del 1 al 10.
+// La 5 es una segunda evaluación de seguimiento de la Primaria.
 const evaluaciones = [
     { id: 1, ID_donacion: 1, ID_beneficiario: 1, fechaEvaluacion: '2026-10-30', estadoFuncionamientoEvaluacion: 'Funciona correctamente', observacionesEvaluacion: 'Las tabletas encienden bien y la batería dura toda la jornada', calificacionEvaluacion: 10 },
     { id: 2, ID_donacion: 2, ID_beneficiario: 2, fechaEvaluacion: '2026-11-13', estadoFuncionamientoEvaluacion: 'Funciona correctamente', observacionesEvaluacion: 'Rendimiento adecuado para las prácticas del taller', calificacionEvaluacion: 9 },
     { id: 3, ID_donacion: 2, ID_beneficiario: 3, fechaEvaluacion: '2026-11-15', estadoFuncionamientoEvaluacion: 'Funciona con fallas menores', observacionesEvaluacion: 'Una de las laptops hace ruido en el ventilador', calificacionEvaluacion: 8 },
-    { id: 4, ID_donacion: 3, ID_beneficiario: 4, fechaEvaluacion: '2026-11-18', estadoFuncionamientoEvaluacion: 'Funciona correctamente', observacionesEvaluacion: 'La pantalla y la batería nuevas funcionan bien', calificacionEvaluacion: 9 },
+    { id: 4, ID_donacion: 3, ID_beneficiario: 4, fechaEvaluacion: '2026-11-18', estadoFuncionamientoEvaluacion: 'Funciona correctamente', observacionesEvaluacion: 'La pantalla y la batería nuevas funcionan bien', calificacionEvaluacion: 9 },    { id: 5, ID_donacion: 1, ID_beneficiario: 1, fechaEvaluacion: '2026-11-25', estadoFuncionamientoEvaluacion: 'Funciona con fallas menores', observacionesEvaluacion: 'Dos tabletas presentan falla en el puerto de carga', calificacionEvaluacion: 8 },
 ]
 
 export async function obtenerEvaluaciones() {
