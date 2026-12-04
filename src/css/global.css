@@ -279,6 +279,52 @@ textarea:focus {
     border: 1px solid var(--color-plata);
 }
 
+/* Usuario con sesión: separado de los enlaces por una línea, con el mismo color de texto del menú */
+.usuario-actual {
+    display: inline-block;
+    margin: 0 12px 0 8px;
+    padding-left: 16px;
+    border-left: 1px solid var(--color-plata);
+    color: var(--color-superficie);
+    vertical-align: middle;
+}
+
+/* Cuadro con la inicial, del mismo estilo que el logo */
+.avatar {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+    background-color: var(--color-primario-claro);
+    color: var(--color-primario-oscuro);
+    font-weight: bold;
+    line-height: 32px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.usuario-actual__datos {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.usuario-actual__nombre,
+.usuario-actual__rol {
+    display: block;
+    line-height: 1.2;
+}
+
+.usuario-actual__nombre {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* El rol en letra chica y color suave */
+.usuario-actual__rol {
+    color: var(--color-plata);
+    font-size: 12px;
+}
+
 /* ===== Pie de página ===== */
 .pie {
     padding: 24px var(--espacio);
@@ -290,6 +336,22 @@ textarea:focus {
 
 .pie p {
     margin: 4px 0;
+}
+
+/* ===== Laptops chicas: el menú completo no cabe junto al logo ===== */
+@media (max-width: 1199px) {
+    /* Solo se deja el cuadro con la inicial; el nombre y el rol se esconden */
+    .usuario-actual__datos {
+        display: none;
+    }
+
+    .avatar {
+        margin-right: 0;
+    }
+
+    .menu__enlace {
+        padding: 8px 10px;
+    }
 }
 
 /* ===== Pantallas chicas (tablet y celular) ===== */
@@ -323,6 +385,24 @@ textarea:focus {
     .menu__enlace {
         display: block;
         margin-bottom: 4px;
+    }
+
+    /* En el menú abierto, el usuario va en su propia línea, separado por una línea arriba */
+    .usuario-actual {
+        display: block;
+        margin: 8px 0;
+        padding: 12px 12px 0;
+        border-left: none;
+        border-top: 1px solid var(--color-plata);
+    }
+
+    /* Con el menú abierto sí hay espacio: vuelven el nombre y el rol */
+    .usuario-actual__datos {
+        display: inline-block;
+    }
+
+    .avatar {
+        margin-right: 8px;
     }
 
     .encabezado-pagina .boton {
