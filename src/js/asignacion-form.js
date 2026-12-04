@@ -1,4 +1,4 @@
-import { obtenerAsignacion, obtenerSolicitudes, obtenerBeneficiarios } from './datos.js'
+import { obtenerAsignacion, obtenerSolicitudes, obtenerBeneficiarios, crearAsignacion, actualizarAsignacion } from './datos.js'
 import { leerId, llenarSelect, prepararFormulario } from './helpers.js'
 
 // El texto de cada solicitud lleva el nombre de su beneficiario, así que se cargan los dos.
@@ -18,5 +18,7 @@ if (leerId()) {
 
 await prepararFormulario({
     obtener: obtenerAsignacion,
+    crear: crearAsignacion,
+    actualizar: actualizarAsignacion,
     destino: 'asignaciones.html',
 })
