@@ -1,4 +1,4 @@
-import { obtenerCategoria } from './datos.js'
+import { obtenerCategoria, crearCategoria, actualizarCategoria } from './datos.js'
 import { leerId, prepararFormulario } from './helpers.js'
 
 if (leerId()) {
@@ -7,5 +7,7 @@ if (leerId()) {
 
 await prepararFormulario({
     obtener: obtenerCategoria,
+    crear: crearCategoria,
+    actualizar: actualizarCategoria,
     destino: 'categorias.html',
 })

@@ -1,4 +1,4 @@
-import { obtenerRol } from './datos.js'
+import { obtenerRol, crearRol, actualizarRol } from './datos.js'
 import { leerId, prepararFormulario } from './helpers.js'
 
 if (leerId()) {
@@ -7,5 +7,7 @@ if (leerId()) {
 
 await prepararFormulario({
     obtener: obtenerRol,
+    crear: crearRol,
+    actualizar: actualizarRol,
     destino: 'roles.html',
 })
