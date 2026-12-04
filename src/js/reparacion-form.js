@@ -1,4 +1,4 @@
-import { obtenerReparacion, obtenerDiagnosticos } from './datos.js'
+import { obtenerReparacion, obtenerDiagnosticos, crearReparacion, actualizarReparacion } from './datos.js'
 import { leerId, llenarSelect, prepararFormulario } from './helpers.js'
 
 // El técnico ya no se elige aquí: viene del diagnóstico.
@@ -11,5 +11,7 @@ if (leerId()) {
 
 await prepararFormulario({
     obtener: obtenerReparacion,
+    crear: crearReparacion,
+    actualizar: actualizarReparacion,
     destino: 'reparaciones.html',
 })
