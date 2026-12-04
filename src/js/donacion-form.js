@@ -1,4 +1,4 @@
-import { obtenerDonacion, obtenerDonadores } from './datos.js'
+import { obtenerDonacion, obtenerDonadores, crearDonacion, actualizarDonacion } from './datos.js'
 import { leerId, llenarSelect, prepararFormulario } from './helpers.js'
 
 // Primero se llena el select, para que en modo editar ya exista la opción a marcar.
@@ -10,5 +10,7 @@ if (leerId()) {
 
 await prepararFormulario({
     obtener: obtenerDonacion,
+    crear: crearDonacion,
+    actualizar: actualizarDonacion,
     destino: 'donaciones.html',
 })

@@ -35,8 +35,9 @@ export async function mostrarLista({ obtener, columnas, detalle, vacio, transfor
  
         elMensaje.hidden = true
         elTabla.hidden = false
-    } catch {
-        elMensaje.textContent = 'No se pudieron cargar los datos. Intenta más tarde.'
+    } catch (error) {
+        elMensaje.textContent = error.message
+        elMensaje.classList.add('mensaje--error')
     }
 }
  
@@ -59,8 +60,9 @@ export async function mostrarDetalle({ obtener, noExiste, transformar }) {
         mensaje.hidden = true
         detalle.hidden = false
         return registro
-    } catch {
-        mensaje.textContent = 'No se pudo cargar el registro. Intenta más tarde.'
+    } catch (error) {
+        mensaje.textContent = error.message
+        mensaje.classList.add('mensaje--error')
         return null
     }
 }
@@ -72,28 +74,67 @@ export function llenarSelect(selector, registros, texto) {
     }
 }
  
-export async function prepararFormulario({ obtener, destino }) {
-    const formulario = document.querySelector('#formulario')
-    const mensaje = document.querySelector('#mensaje')
-    const id = leerId()
- 
-    if (id) {
-        const registro = await obtener(id)
-        if (registro) {
-            for (const campo of formulario.elements) {
-                if (campo.name in registro) campo.value = registro[campo.name]
-            }
+// Arma el objeto que se manda a la API con los campos del formulario (por su name).
+// Los campos numéricos y las llaves foráneas (ID_...) se mandan como número; los vacíos, como null.
+function leerFormulario(formulario) {
+    const datos = {}
+    for (const campo of formulario.elements) {
+        if (!campo.name) continue
+        const numerico = campo.type === 'number' || campo.inputMode === 'numeric' || campo.name.startsWith('ID_')
+        if (campo.value === '') {
+            datos[campo.name] = null
+        } else {
+            datos[campo.name] = numerico ? Number(campo.value) : campo.value
         }
     }
- 
-    formulario.addEventListener('submit', (evento) => {
+    return datos
+}
+
+function mostrarError(mensaje, texto) {
+    mensaje.textContent = texto
+    mensaje.classList.add('mensaje--error')
+}
+
+export async function prepararFormulario({ obtener, crear, actualizar, destino }) {
+    const formulario = document.querySelector('#formulario')
+    const mensaje = document.querySelector('#mensaje')
+    const boton = formulario.querySelector('[type="submit"]')
+    const id = leerId()
+
+    if (id) {
+        try {
+            const registro = await obtener(id)
+            for (const campo of formulario.elements) {
+                if (campo.name in registro) campo.value = registro[campo.name] ?? ''
+            }
+        } catch (error) {
+            mostrarError(mensaje, error.message)
+            boton.disabled = true
+            return
+        }
+    }
+
+    formulario.addEventListener('submit', async (evento) => {
         evento.preventDefault()
         if (!formulario.checkValidity()) {
-            mensaje.textContent = 'Revisa los campos marcados.'
-            mensaje.classList.add('mensaje--error')
+            mostrarError(mensaje, 'Revisa los campos marcados.')
             formulario.reportValidity()
             return
         }
-        location.href = destino
+
+        // Se desactiva el botón para que un doble clic no guarde dos veces
+        boton.disabled = true
+        try {
+            const datos = leerFormulario(formulario)
+            if (id) {
+                await actualizar(id, datos)
+            } else {
+                await crear(datos)
+            }
+            location.href = destino
+        } catch (error) {
+            mostrarError(mensaje, error.message)
+            boton.disabled = false
+        }
     })
 }

@@ -1,4 +1,4 @@
-import { obtenerUsuario, obtenerRoles } from './datos.js'
+import { obtenerUsuario, obtenerRoles, crearUsuario, actualizarUsuario } from './datos.js'
 import { leerId, llenarSelect, prepararFormulario } from './helpers.js'
 
 // Estos roles tienen su propia tabla (Donadores, Tecnicos, Beneficiarios) con sus propios datos,
@@ -36,6 +36,8 @@ if (editando) {
 
 await prepararFormulario({
     obtener: obtenerUsuario,
+    crear: crearUsuario,
+    actualizar: actualizarUsuario,
     destino: 'usuarios.html',
 })
 

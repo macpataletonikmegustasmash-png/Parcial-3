@@ -1,4 +1,4 @@
-import { obtenerComponente } from './datos.js'
+import { obtenerComponente, crearComponente, actualizarComponente } from './datos.js'
 import { leerId, prepararFormulario } from './helpers.js'
 
 if (leerId()) {
@@ -7,5 +7,7 @@ if (leerId()) {
 
 await prepararFormulario({
     obtener: obtenerComponente,
+    crear: crearComponente,
+    actualizar: actualizarComponente,
     destino: 'componentes.html',
 })
