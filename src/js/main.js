@@ -17,6 +17,7 @@ if (!puedeEntrar(paginaActual, usuario.role)) {
 
 document.querySelector('#nombre-usuario').textContent = usuario.name
 document.querySelector('#avatar-usuario').textContent = iniciales(usuario.name)
+document.querySelector('#rol-usuario').textContent = usuario.role
 document.querySelector('#cerrar-sesion').addEventListener('click', cerrarSesion)
 
 for (const enlace of document.querySelectorAll('.menu a')) {
